@@ -55,14 +55,14 @@ with a Next.js + Supabase SaaS, some Python scraping scripts and client landing 
 
 > **Summary:** I scanned 40 candidates and picked 5 …
 >
-> **1. garrytan/gstack — ★143959**
-> - **What it does:** Adds slash commands for code review, QA in a real browser, shipping PRs …
-> - **Where it helps:** Client landing pages and invoicely: `/qa` checks signup and Stripe checkout in a browser.
-> - **Priority:** High · **Risk:** Large suite; check its browser background process and telemetry settings.
+> **1. anthropics/skills — ★207920**
+> - **What it does:** Anthropic's public skill collection, including skills for web app testing.
+> - **Where it helps:** invoicely: check sign-up, invoice and Stripe test-mode checkout flows in a real browser.
+> - **Priority:** High · **Risk:** Install only the skills you need, and check each one's license.
 >
-> **4. D4Vinci/Scrapling — ★109387**
-> - **Where it helps:** shopfeed: could make price collection easier to build and maintain.
-> - **Risk:** Scraping may breach a marketplace's terms; prefer official APIs …
+> **4. D4Vinci/Scrapling — ★109388**
+> - **Where it helps:** shopfeed: a candidate for the price-pulling scripts if your current scrapers break often.
+> - **Risk:** Check each marketplace's terms, prefer official APIs …
 
 ## Use it
 
