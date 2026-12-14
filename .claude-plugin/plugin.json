@@ -1,0 +1,26 @@
+{
+  "name": "skill-radar",
+  "version": "0.1.0",
+  "description": "A daily scout for Claude Code: finds new and popular skills, plugins and MCP servers on GitHub, ranks them against the projects you actually work on, and tells you at session start. Audits a repo before it installs anything.",
+  "author": {
+    "name": "Yunus Emre Topaloğulları",
+    "url": "https://github.com/yunustopalogullari-sudo"
+  },
+  "homepage": "https://github.com/yunustopalogullari-sudo/claude-skill-radar",
+  "repository": "https://github.com/yunustopalogullari-sudo/claude-skill-radar",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "plugins",
+    "mcp",
+    "discovery",
+    "recommendations",
+    "claude-code"
+  ],
+  "network": {
+    "hosts": [
+      "api.github.com",
+      "github.com"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "skill-radar",
+  "owner": {
+    "name": "Yunus Emre Topaloğulları",
+    "url": "https://github.com/yunustopalogullari-sudo"
+  },
+  "metadata": {
+    "description": "Skill Radar: a daily, personalized scout for Claude Code skills, plugins and MCP servers",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "skill-radar",
+      "description": "Finds new Claude Code skills, plugins and MCP servers on GitHub that fit your projects, every day, and audits them before install.",
+      "source": "./"
+    }
+  ]
+}
