@@ -1,0 +1,47 @@
+# Sırlar
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.keystore
+*.jks
+token*.json
+client_secret*.json
+credentials*.json
+.ftp*
+.ssh/
+
+# Medya SSD'de durur
+medya
+medya/
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.avi
+*.wav
+*.aiff
+*.psd
+*.ai
+*.zip
+*.dmg
+*.iso
+
+# Üretilen dosyalar
+node_modules/
+.next/
+dist/
+build/
+out/
+renders/
+.venv/
+venv/
+__pycache__/
+.cache/
+.hyperframes/
+.backups/
+.deploy-backups/
+*.log
+.DS_Store
