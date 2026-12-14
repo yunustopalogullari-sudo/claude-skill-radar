@@ -42,7 +42,7 @@ On older versions:
 Then restart Claude Code. The first scan starts in the background on the next start; the report
 shows up the session after that (or ask Claude to "run skill radar now").
 
-**Needs:** Python 3.8+, the `claude` CLI on your PATH, macOS or Linux (Windows: WSL or Git Bash).
+**Needs:** Python 3.9+, the `claude` CLI on your PATH, macOS or Linux (Windows: WSL or Git Bash).
 Optional but recommended: the [GitHub CLI](https://cli.github.com) logged in (`gh auth login`) or a
 `GITHUB_TOKEN`, for higher search limits and README reading.
 

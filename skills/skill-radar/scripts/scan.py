@@ -8,7 +8,7 @@ Usage:
   scan.py --dry-run  collect candidates and print them, without calling Claude
 
 Data lives in ~/.claude/skill-radar/ (reports/, state/). Config: ~/.config/skill-radar/config.json
-Standard library only. Python 3.8+.
+Standard library only. Python 3.9+.
 """
 import datetime as dt
 import json
