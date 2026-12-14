@@ -15,8 +15,9 @@ Skill Radar does the watching for you:
 
 - **Once a day, in the background**, it searches GitHub for new skill, plugin and MCP repos, and for
   popular ones that are still active.
-- **It ranks them against your work**: your recent Claude Code projects, your `CLAUDE.md`, Claude's
-  memory files, and an optional profile you write yourself. Things you already have are skipped.
+- **It ranks them against your work**: a short profile you write yourself, or, if you have none,
+  your recent Claude Code project names, your `CLAUDE.md` and Claude's memory index files.
+  Skills and plugins you already have are skipped.
 - **The next time you open Claude Code**, Claude tells you the picks in a few lines: what each one does,
   which of your projects it helps, and the risk.
 - **Say "install pick 2"** and Claude audits the repo first (scripts, hooks, MCP servers, network calls,
@@ -88,7 +89,7 @@ Recurring pain: outdated library docs, marketing copy, browser testing
 Settings in `~/.config/skill-radar/config.json` (all optional):
 
 ```json
-{ "language": "auto", "model": "sonnet", "max_picks": 7, "notify": true }
+{ "language": "auto", "model": "sonnet", "max_picks": 7, "notify": true, "auto_profile": true }
 ```
 
 `language: "auto"` writes the report in the language your profile is written in.
@@ -108,14 +109,25 @@ SessionStart hook (startup) ──► newest unseen report? ──► into Claud
 ```
 
 - A repo it recommended never comes back. A repo it rejected may come back after 21 days.
-- The ranking call runs with all tools disabled and treats READMEs as untrusted data.
+- The ranking call runs with all tools disabled and treats READMEs as untrusted data. Claude answers
+  in JSON; every pick must be a repo the scan actually found, and links and stars come from GitHub,
+  not from the model. The report reaches your next session marked as untrusted data.
+- Only one scan runs at a time, even with several sessions open.
 - One scan uses one Claude call of roughly 25k input tokens, from your own Claude plan or API key.
 
 ## Privacy
 
 Stays on your machine: reports, state, your profile.
-Leaves your machine: GitHub search requests, and the ranking prompt that your own `claude -p` sends to
-Anthropic (profile, names of installed skills, candidate READMEs). Nothing goes anywhere else.
+
+Leaves your machine:
+- GitHub search and README requests (`api.github.com`).
+- The ranking prompt that your own `claude -p` sends to Anthropic. It contains the candidate READMEs,
+  the names of your installed skills and plugins, and **either** your `profile.md` **or**, when you
+  have not written one, an excerpt of `~/.claude/CLAUDE.md` (3,000 characters), your recent Claude Code
+  project folder names and your Claude memory index files (`MEMORY.md`, up to 9,000 characters).
+
+Writing a `profile.md` replaces all the automatic sources. To send nothing about yourself at all, set
+`"auto_profile": false` and leave `profile.md` empty. No telemetry; nothing goes anywhere else.
 
 ## Uninstall
 
